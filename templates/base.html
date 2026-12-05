@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0172ad">
 
     {% if section is defined and section.title %}
         {% set full_title = section.title ~ " - " ~ config.title %}
@@ -14,6 +15,9 @@
     {% endif %}
     <title>{{ full_title }}</title>
     <meta property="og:title" content="{{ full_title }}">
+    <meta name="author" content="{{ config.author }}">
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:locale" content="en_US">
 
     {% if section is defined and section.description %}
         <meta name="description" content="{{ section.description }}">
@@ -23,14 +27,17 @@
         <meta property="og:description" content="{{ page.description }}">
     {% endif %}
 
-    {% if section is defined %}
-        <meta property="og:url" content="{{ section.permalink | safe }}">
-    {% elif page is defined %}
+    {% if current_url is defined %}
+        <link rel="canonical" href="{{ current_url | safe }}">
+        <meta property="og:url" content="{{ current_url | safe }}">
+    {% endif %}
+
+    {% if page is defined %}
         <meta property="og:type" content="article">
         {% if page.date %}<meta property="og:article:published_time" content="{{ page.date }}">{% endif %}
         {% if page.updated %}<meta property="og:article:modified_time" content="{{ page.updated }}">{% endif %}
-        <meta name="author" content="Jeffrey David Decker">
-        <meta property="og:url" content="{{ page.permalink | safe }}">
+    {% else %}
+        <meta property="og:type" content="website">
     {% endif %}
 
     {% if section is defined or page is defined %}
@@ -52,6 +59,58 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
+    {% if current_path == '/' %}
+        {% set jsonld_img = config.base_url ~ "/jdd.webp" %}
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": {{ config.author | json_encode | safe }},
+                "url": {{ config.base_url | json_encode | safe }},
+                "image": {{ jsonld_img | json_encode | safe }},
+                "jobTitle": "Tech Creative",
+                "sameAs": [
+                    "https://github.com/jddecker",
+                    "https://bsky.app/profile/jddecker.com",
+                    "https://www.linkedin.com/in/jeffreydecker/",
+                    "https://www.instagram.com/jddecker/"
+                ]
+            }
+        </script>
+    {% elif page is defined %}
+        {% if page.extra.og_image is defined %}
+            {% set jsonld_img = page.permalink ~ page.extra.og_image %}
+        {% else %}
+            {% set jsonld_img = config.base_url ~ "/og.webp" %}
+        {% endif %}
+        {% if page.title is defined %}
+            {% set page_title = page.title %}
+        {% else %}
+            {% set page_title = config.title %}
+        {% endif %}
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": {{ page_title | json_encode | safe }},
+                "image": {{ jsonld_img | json_encode | safe }},
+                {% if page.date %}"datePublished": {{ page.date | json_encode | safe }},{% endif %}
+                {% if page.updated %}"dateModified": {{ page.updated | json_encode | safe }},{% endif %}
+                "url": {{ current_url | json_encode | safe }},
+                "author": {
+                    "@type": "Person",
+                    "name": {{ config.author | json_encode | safe }},
+                    "url": {{ config.base_url | json_encode | safe }}
+                },
+                "publisher": {
+                    "@type": "Person",
+                    "name": {{ config.author | json_encode | safe }},
+                    "url": {{ config.base_url | json_encode | safe }}
+                }
+            }
+        </script>
+    {% endif %}
 </head>
 <body>
     <header class="container">

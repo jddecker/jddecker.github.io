@@ -65,7 +65,7 @@ feed_filenames = ["atom.xml"]
 hard_link_static = false
 
 # The default author for pages
-# author =
+author = "Jeffrey David Decker"
 
 # The taxonomies to be rendered for the site and their configuration of the default languages
 # Example:
