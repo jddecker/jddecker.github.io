@@ -1,8 +1,8 @@
 +++
 title = "Simple Travel Tips for Japan"
 description = "Really just don't be a jerk"
-date = 2025-03-23
-updated = 2026-04-06
+date = 2025-03-23T14:00:00-07:00
+updated = 2026-04-06T15:00:00-07:00
 draft = false
 
 [extra]

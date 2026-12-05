@@ -1,7 +1,7 @@
 +++
 title = "Hello World 👋"
 description = "Obligatory first post (does this thing work?)"
-date = 2025-03-17
+date = 2025-03-17T18:00:00-07:00
 draft = false
 
 [extra]
