@@ -61,12 +61,15 @@
     <link rel="manifest" href="/site.webmanifest">
     {% if current_path == '/' %}
         {% set jsonld_img = config.base_url ~ "/jdd.webp" %}
+        {% set person_url = config.base_url ~ "/" %}
+        {% set person_id = config.base_url ~ "/#person" %}
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
                 "@type": "Person",
+                "@id": {{ person_id | json_encode | safe }},
                 "name": {{ config.author | json_encode | safe }},
-                "url": {{ config.base_url | json_encode | safe }},
+                "url": {{ person_url | json_encode | safe }},
                 "image": {{ jsonld_img | json_encode | safe }},
                 "jobTitle": "Tech Creative",
                 "sameAs": [
@@ -88,7 +91,8 @@
         {% else %}
             {% set page_title = config.title %}
         {% endif %}
-
+        {% set person_url = config.base_url ~ "/" %}
+        {% set person_id = config.base_url ~ "/#person" %}
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -100,13 +104,15 @@
                 "url": {{ current_url | json_encode | safe }},
                 "author": {
                     "@type": "Person",
+                    "@id": {{ person_id | json_encode | safe }},
                     "name": {{ config.author | json_encode | safe }},
-                    "url": {{ config.base_url | json_encode | safe }}
+                    "url": {{ person_url | json_encode | safe }}
                 },
                 "publisher": {
                     "@type": "Person",
+                    "@id": {{ person_id | json_encode | safe }},
                     "name": {{ config.author | json_encode | safe }},
-                    "url": {{ config.base_url | json_encode | safe }}
+                    "url": {{ person_url | json_encode | safe }}
                 }
             }
         </script>
