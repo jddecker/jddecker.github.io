@@ -66,18 +66,22 @@
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
-                "@type": "Person",
-                "@id": {{ person_id | json_encode | safe }},
-                "name": {{ config.author | json_encode | safe }},
-                "url": {{ person_url | json_encode | safe }},
-                "image": {{ jsonld_img | json_encode | safe }},
-                "jobTitle": "Tech Creative",
-                "sameAs": [
-                    "https://github.com/jddecker",
-                    "https://bsky.app/profile/jddecker.com",
-                    "https://www.linkedin.com/in/jeffreydecker/",
-                    "https://www.instagram.com/jddecker/"
-                ]
+                "@type": "ProfilePage",
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": {{ person_id | json_encode | safe }},
+                    "name": {{ config.author | json_encode | safe }},
+                    "url": {{ person_url | json_encode | safe }},
+                    "image": {{ jsonld_img | json_encode | safe }},
+                    "jobTitle": "Tech Creative",
+                    "description": "Solving problems through code, design, and engineering",
+                    "sameAs": [
+                        "https://github.com/jddecker",
+                        "https://bsky.app/profile/jddecker.com",
+                        "https://www.linkedin.com/in/jeffreydecker/",
+                        "https://www.instagram.com/jddecker/"
+                    ]
+                }
             }
         </script>
     {% elif page is defined %}
